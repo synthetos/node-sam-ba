@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 
-const SerialPort = require('serialport');
+const {SerialPort} = require('serialport');
 const SamBA = require('./sam_ba');
 let argv = require('yargs')
   .demand(['port'])
@@ -31,14 +31,13 @@ let argv = require('yargs')
 
   .argv;
 
-let options = {
-  baudRate: 921600,
-  flowcontrol: ['RTSCTS'],
-};
-
 let port = argv.port || '/dev/tty.usbmodem1422';
 
-let sp = new SerialPort(port, options);
+let sp = new SerialPort({
+  path: port,
+  baudRate: 921600,
+  rtscts: true,
+});
 let samBa = new SamBA(sp, argv.debug);
 
 const EefcFlash = require('./eefc');

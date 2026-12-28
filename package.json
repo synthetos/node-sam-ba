@@ -16,11 +16,14 @@
   "author": "Rob Giseburt <giseburt@gmail.com>",
   "license": "GPL-3.0",
   "devDependencies": {
-    "eslint": "^3.19.0",
-    "eslint-config-google": "^0.7.1"
+    "eslint": "^8.57.1",
+    "eslint-config-google": "^0.14.0"
   },
   "dependencies": {
-    "serialport": "^4.0.7",
-    "yargs": "^6.6.0"
+    "serialport": "^12.0.0",
+    "yargs": "^17.7.3"
+  },
+  "engines": {
+    "node": ">=16"
   }
 }
