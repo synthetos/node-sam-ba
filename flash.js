@@ -22,6 +22,11 @@ let argv = require('yargs')
   .alias('R', 'reset')
   .describe('reset', 'reset the board (after everything else)')
 
+  .boolean('rtscts')
+  .default('rtscts', false)
+  .describe('rtscts', 'use RTS/CTS hardware flow control (off by default, ' +
+    'as in earlier releases)')
+
   .count('debug')
   .alias('D', 'debug')
   .describe('debug', 'turn up the verbosity (a lot!)')
@@ -36,7 +41,7 @@ let port = argv.port || '/dev/tty.usbmodem1422';
 let sp = new SerialPort({
   path: port,
   baudRate: 921600,
-  rtscts: true,
+  rtscts: argv.rtscts,
 });
 let samBa = new SamBA(sp, argv.debug);
 
